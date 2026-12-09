@@ -1,0 +1,435 @@
+cat << 'EOF' > ~/chroniatra-site/index.html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHRONIATRA — Historial clínico cronológico y seguimiento de pacientes</title>
+  <meta name="description" content="Plataforma clínica para organizar el historial cronológico de consultas, diagnósticos, recetas y seguimiento de pacientes." />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <!-- Pega aquí tu etiqueta <meta name="google-site-verification" content="..." /> al verificar en Search Console -->
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --text: #132238;
+      --muted: #4b5e78;
+      --accent: #4f7746;
+      --accent-dark: #3b5c34;
+      --border: #dce4ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 0;
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      display: block;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    nav a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 0.45rem 0.9rem;
+      border-radius: 7px;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--accent-dark); }
+    .hero {
+      padding: 3.25rem 0 2.25rem;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.55rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      max-width: 24ch;
+    }
+    .lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 64ch;
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      border: 0;
+      padding: 0.72rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--accent-dark); }
+    .section-head-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.4rem;
+    }
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
+    }
+    .section-head-row .section-title {
+      margin-bottom: 0;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      max-width: 65ch;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      padding: 1rem 0 3rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .gallery-section {
+      padding: 1rem 0 3.5rem;
+    }
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .shot-btn {
+      border: 0;
+      padding: 0;
+      background: #14181f;
+      cursor: zoom-in;
+      display: block;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+    .shot-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      display: block;
+    }
+    .shot-body {
+      padding: 1rem 1.1rem 1.15rem;
+    }
+    .shot-body h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+    .shot-body p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    dialog.modal {
+      max-width: 760px;
+      width: calc(100% - 2rem);
+      margin: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    dialog.modal::backdrop {
+      background: rgba(15, 23, 42, 0.65);
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .close-btn {
+      background: #eef2f6;
+      color: var(--text);
+      border: 0;
+      border-radius: 6px;
+      padding: 0.4rem 0.75rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .modal-img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius: 8px;
+      background: #11161d;
+    }
+    .legal-scroll {
+      max-height: 65vh;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .legal-scroll h4 {
+      color: var(--text);
+      margin: 1rem 0 0.35rem;
+      font-size: 1rem;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .link-btn {
+      background: none;
+      border: 0;
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap header-inner">
+      <a class="brand" href="#">
+        <img src="assets/icon.png" alt="Logo de CHRONIATRA" />
+        <span>CHRONIATRA</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <a href="#funciones">Funciones</a>
+        <a href="#imagenes">Imágenes</a>
+        <a class="nav-cta" href="https://chroniatra.vercel.app" target="_blank" rel="noopener noreferrer">Entrar a aplicación</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Historial clínico cronológico y seguimiento claro para cada consulta.</h1>
+        <p class="lead">
+          CHRONIATRA centraliza la evolución de tus pacientes en una línea de tiempo ordenada, con ficha clínica, diagnóstico, estudios, recetas y trazabilidad histórica.
+        </p>
+        <a class="btn" href="#imagenes">Imágenes de la app</a>
+      </div>
+    </section>
+
+    <section id="funciones" class="wrap">
+      <div class="grid-3">
+        <article class="card">
+          <h2>Ficha y antecedentes claros</h2>
+          <p>Consulta datos generales, alergias, enfermedades crónicas, antecedentes y última consulta de un vistazo.</p>
+        </article>
+        <article class="card">
+          <h2>Historial cronológico</h2>
+          <p>Revisa consultas anteriores con notas clínicas, diagnóstico CIE-10, estudios y seguimiento sin perder el historial.</p>
+        </article>
+        <article class="card">
+          <h2>Recetas y documentos</h2>
+          <p>Genera recetas médicas claras, órdenes de estudio y opciones de impresión o envío para cada atención.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="imagenes" class="gallery-section">
+      <div class="wrap">
+        <div class="section-head-row">
+          <h2 class="section-title">Imágenes</h2>
+          <a class="btn" href="https://chroniatra.vercel.app" target="_blank" rel="noopener noreferrer">Entrar a aplicación</a>
+        </div>
+        <p class="section-sub">Ejemplos visuales con datos ficticios de prueba. Haz clic en cualquier imagen para ampliarla.</p>
+
+        <div class="shots-grid">
+          <article class="shot-card">
+            <button class="shot-btn" type="button" data-full="assets/login.webp" data-caption="Acceso a CHRONIATRA: inicio de sesión, instalación de app y login rápido por QR.">
+              <img src="assets/login.webp" alt="Pantalla de inicio de sesión de CHRONIATRA" loading="lazy" />
+            </button>
+            <div class="shot-body">
+              <h3>Acceso y login rápido</h3>
+              <p>Entrada directa para profesionales de la salud, acceso rápido mediante QR y opción de instalar la app.</p>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <button class="shot-btn" type="button" data-full="assets/paciente.webp" data-caption="Registro y perfil de paciente ficticio con alergias, antecedentes, embarazo activo y última receta.">
+              <img src="assets/paciente.webp" alt="Registro y ficha clínica de paciente en CHRONIATRA" loading="lazy" />
+            </button>
+            <div class="shot-body">
+              <h3>Registro y perfil de paciente</h3>
+              <p>Alta rápida de pacientes y consulta ordenada de alergias, antecedentes, última consulta y prescripción reciente.</p>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <button class="shot-btn" type="button" data-full="assets/historial.webp" data-caption="Historial clínico compartido con evolución cronológica, signos vitales, CIE-10, estudios y receta.">
+              <img src="assets/historial.webp" alt="Historial clínico cronológico en CHRONIATRA" loading="lazy" />
+            </button>
+            <div class="shot-body">
+              <h3>Historial clínico cronológico</h3>
+              <p>Seguimiento detallado por consulta con notas, exploración física, diagnóstico CIE-10, estudios y acciones.</p>
+            </div>
+          </article>
+
+          <article class="shot-card">
+            <button class="shot-btn" type="button" data-full="assets/receta.webp" data-caption="Receta médica emitida en CHRONIATRA con datos del médico, paciente, folio y tabla de medicamentos.">
+              <img src="assets/receta.webp" alt="Receta médica generada en CHRONIATRA" loading="lazy" />
+            </button>
+            <div class="shot-body">
+              <h3>Receta médica</h3>
+              <p>Formato limpio con datos del profesional, paciente, folio y posología lista para impresión o consulta.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <p>© 2026 CHRONIATRA. Propiedad intelectual de Haribald Works. Todos los derechos reservados.</p>
+      <button class="link-btn" type="button" id="open-privacy-footer">Aviso de Privacidad</button>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="img-modal" aria-label="Vista ampliada de imagen">
+    <div class="modal-head">
+      <strong id="modal-caption">Imagen</strong>
+      <button class="close-btn" type="button" id="close-img-modal">Cerrar</button>
+    </div>
+    <img class="modal-img" id="modal-img" src="" alt="" />
+  </dialog>
+
+  <dialog class="modal" id="privacy-modal" aria-label="Aviso de Privacidad Integral">
+    <div class="modal-head">
+      <strong>Aviso de Privacidad Integral — CHRONIATRA</strong>
+      <button class="close-btn" type="button" id="close-privacy-modal">Cerrar</button>
+    </div>
+    <div class="legal-scroll">
+      <p><strong>Última actualización:</strong> 3 de diciembre de 2026</p>
+      <h4>1. Responsable y contacto</h4>
+      <p>CHRONIATRA es operada por <strong>Angel Joel Garibaldi Jurado</strong>, bajo la marca comercial <strong>Haribald Works</strong>, en Valle de Bravo #569, Valle de Chapultepec, C.P. 22785, Ensenada, Baja California, México. Contacto: <strong>angel.garibaldi.86@gmail.com</strong>[cite: 6].</p>
+      <h4>2. Datos tratados</h4>
+      <p>Se tratan datos de identificación, contacto y autenticación de médicos y profesionales de la salud, así como datos de identificación y salud (datos personales sensibles) de pacientes y, en su caso, representantes legales[cite: 6].</p>
+      <h4>3. Finalidades y uso clínico</h4>
+      <p>Gestión de cuentas, autenticación, registro y consulta cronológica del expediente clínico, emisión de recetas y órdenes de análisis, intercambio autorizado con farmacias y mantenimiento técnico; no se comercializan expedientes clínicos ni se usa información médica identificable para publicidad ajena al servicio[cite: 6].</p>
+      <h4>4. Infraestructura y conservación</h4>
+      <p>La base de datos principal se encuentra configurada en una región de Estados Unidos mediante proveedores tecnológicos externos, y respecto a expedientes clínicos la NOM-004-SSA3-2012 establece un periodo mínimo de conservación de cinco años a partir del último acto médico[cite: 6].</p>
+      <h4>5. Derechos ARCO y contacto</h4>
+      <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO) o revocar consentimientos escribiendo a <strong>angel.garibaldi.86@gmail.com</strong>[cite: 6].</p>
+    </div>
+  </dialog>
+
+  <script>
+    const imgModal = document.getElementById("img-modal");
+    const modalImg = document.getElementById("modal-img");
+    const modalCaption = document.getElementById("modal-caption");
+    const closeImgModal = document.getElementById("close-img-modal");
+
+    document.querySelectorAll(".shot-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        modalImg.src = btn.dataset.full;
+        modalImg.alt = btn.dataset.caption;
+        modalCaption.textContent = btn.dataset.caption;
+        imgModal.showModal();
+      });
+    });
+
+    closeImgModal.addEventListener("click", () => imgModal.close());
+    imgModal.addEventListener("click", (e) => {
+      if (e.target === imgModal) imgModal.close();
+    });
+
+    const privacyModal = document.getElementById("privacy-modal");
+    const closePrivacyModal = document.getElementById("close-privacy-modal");
+    const openPrivacyFooter = document.getElementById("open-privacy-footer");
+
+    if (openPrivacyFooter) {
+      openPrivacyFooter.addEventListener("click", () => privacyModal.showModal());
+    }
+
+    closePrivacyModal.addEventListener("click", () => privacyModal.close());
+    privacyModal.addEventListener("click", (e) => {
+      if (e.target === privacyModal) privacyModal.close();
+    });
+  </script>
+</body>
+</html>
+EOF
